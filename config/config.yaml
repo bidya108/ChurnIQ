@@ -1,0 +1,96 @@
+# Churn Prediction — Central Configuration
+
+project:
+  name: "saas-churn-prediction"
+  version: "1.0.0"
+  description: "End-to-end SaaS churn prediction with XAI and MLflow"
+  author: "Your Name"
+  seed: 42
+
+data:
+  raw_path: "data/raw/telco_churn.csv"
+  processed_path: "data/processed/"
+  external_path: "data/external/"
+  target_column: "Churn"
+  id_column: "customerID"
+  test_size: 0.15
+  val_size: 0.15
+  # Features to drop (non-predictive)
+  drop_cols: ["customerID"]
+  # Categorical columns for encoding
+  categorical_cols:
+    - gender
+    - Partner
+    - Dependents
+    - PhoneService
+    - MultipleLines
+    - InternetService
+    - OnlineSecurity
+    - OnlineBackup
+    - DeviceProtection
+    - TechSupport
+    - StreamingTV
+    - StreamingMovies
+    - Contract
+    - PaperlessBilling
+    - PaymentMethod
+  numerical_cols:
+    - tenure
+    - MonthlyCharges
+    - TotalCharges
+
+preprocessing:
+  scaling: "standard"           # standard | minmax | robust
+  handle_imbalance: true
+  imbalance_strategy: "smote"   # smote | adasyn | class_weight
+  smote_k_neighbors: 5
+
+models:
+  cv_folds: 5
+  scoring_metric: "roc_auc"
+  baseline:
+    name: "logistic_regression"
+    C: 1.0
+    max_iter: 1000
+  candidates:
+    - logistic_regression
+    - random_forest
+    - xgboost
+    - lightgbm
+    - neural_net
+
+tuning:
+  n_trials: 100
+  timeout: 600                  # seconds
+  direction: "maximize"
+  metric: "roc_auc"
+
+evaluation:
+  threshold: 0.5
+  # Business cost matrix (adjust to your domain)
+  cost_matrix:
+    false_negative: 500         # Cost of missing a churner ($)
+    false_positive: 50          # Cost of unnecessary retention spend ($)
+  primary_metric: "roc_auc"
+  report_metrics:
+    - roc_auc
+    - pr_auc
+    - f1
+    - precision
+    - recall
+    - accuracy
+
+mlflow:
+  tracking_uri: "mlruns"
+  experiment_name: "churn-prediction"
+  model_registry_name: "churn-model"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  model_path: "models/saved/best_model.pkl"
+
+monitoring:
+  reference_data_path: "data/processed/train.csv"
+  drift_threshold: 0.1          # Evidently PSI threshold
+  report_output_path: "reports/drift_report.html"

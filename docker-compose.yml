@@ -1,0 +1,22 @@
+version: "3.8"
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models/saved:/app/models/saved
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./models/saved:/app/models/saved
+      - ./data:/app/data
+    depends_on:
+      - api
+    restart: unless-stopped

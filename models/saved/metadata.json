@@ -1,0 +1,22 @@
+{
+  "model_name": "logistic_regression",
+  "best_params": {
+    "C": 0.01031724780997706
+  },
+  "val_auc": 0.8345058150199949,
+  "test_metrics": {
+    "roc_auc": 0.8526,
+    "pr_auc": 0.672,
+    "f1": 0.5862,
+    "precision": 0.4231,
+    "recall": 0.9536,
+    "accuracy": 0.6433,
+    "tp": 267,
+    "tn": 413,
+    "fp": 364,
+    "fn": 13,
+    "business_cost_usd": 24700,
+    "threshold": 0.26499999999999996
+  },
+  "optimal_threshold": 0.26499999999999996
+}
