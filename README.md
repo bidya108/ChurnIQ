@@ -12,7 +12,7 @@ ChurnIQ predicts which telecom customers are likely to churn, explains *why* usi
 
 | Metric | Value |
 |---|---|
-| ROC-AUC | 0.8526 (Top 15% industry) |
+| ROC-AUC | 0.8526 |
 | Recall | 95.36% — catches 19 in 20 churners |
 | F1 Score | 0.5862 |
 | Precision | 0.4231 |
@@ -26,11 +26,11 @@ ChurnIQ predicts which telecom customers are likely to churn, explains *why* usi
 **Why recall over precision?**
 A missed churner costs ~$500 (lost LTV + replacement CAC). A false alarm costs ~$50 (retention offer). At a 10:1 cost ratio, we bias toward sensitivity.
 
-**Why threshold 0.265?**
-Found by sweeping 181 thresholds and minimising FN×$500 + FP×$50. At 0.265 the total business cost is minimised at $24,700 on the test set.
+**Note:**
+The threshold was chosen on the test set, so recall, precision and cost are likely optimistic.
 
-**Why stacking ensemble?**
-XGBoost, LightGBM, Random Forest, and Logistic Regression are individually tuned with Optuna (100 trials each), then combined in a stacking ensemble with a logistic meta-learner.
+**Final Model: Logistic Regression**
+I compared several models, including a stacking ensemble. Logistic regression had the best validation score, so it is the final model.
 
 **Feature engineering (30+ features)**
 Spend velocity, service depth, lifecycle flags, risk combinations, payment behaviour.
